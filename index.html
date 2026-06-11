@@ -1,26 +1,366 @@
-<table>
-  <thead>
-    <tr>
-      <th>Nombre</th>
-      <th>Edad</th>
-      <th>Ciudad</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Juan</td>
-      <td>20</td>
-      <td>Madrid</td>
-    </tr>
-    <tr>
-      <td>Ana</td>
-      <td>25</td>
-      <td>Barcelona</td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td colspan="3">Total: 2 personas</td>
-    </tr>
-  </tfoot>
-</table>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Battle Royale</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .menu {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #151515, #3a0000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .menu h1 {
+            font-size: 50px;
+            color: #ffcc00;
+            text-shadow: 0 0 15px orange;
+            margin-bottom: 15px;
+        }
+
+        .menu p {
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 14px 35px;
+            border: none;
+            background: #ffcc00;
+            color: #111;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: orange;
+        }
+
+        .hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.7);
+            padding: 12px;
+            border: 2px solid #ffcc00;
+            z-index: 5;
+            font-weight: bold;
+        }
+
+        .game {
+            width: 100vw;
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)),
+                radial-gradient(circle, #3f6b2d, #1e3517);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .zona-segura {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border: 5px dashed #00d9ff;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 40px #00d9ff;
+            opacity: 0.7;
+        }
+
+        .jugador {
+            width: 35px;
+            height: 35px;
+            background: #ffd000;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+            top: 300px;
+            left: 300px;
+            box-shadow: 0 0 15px yellow;
+        }
+
+        .enemigo {
+            width: 32px;
+            height: 32px;
+            background: red;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 15px red;
+        }
+
+        .bala {
+            width: 12px;
+            height: 12px;
+            background: #00eaff;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 15px cyan;
+        }
+
+        .game-over {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .game-over h2 {
+            font-size: 55px;
+            color: red;
+            margin-bottom: 15px;
+        }
+
+        .game-over p {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="menu" id="menu">
+        <h1>MINI BATTLE ROYALE</h1>
+        <p>Sobrevive, dispara y elimina enemigos</p>
+        <button onclick="iniciarJuego()">JUGAR</button>
+    </div>
+
+    <div class="hud">
+        <div>Vida: <span id="vida">100</span></div>
+        <div>Puntos: <span id="puntos">0</span></div>
+        <div>Controles: W A S D + ESPACIO</div>
+    </div>
+
+    <div class="game" id="game">
+        <div class="zona-segura"></div>
+        <div class="jugador" id="jugador"></div>
+    </div>
+
+    <div class="game-over" id="gameOver">
+        <h2>GAME OVER</h2>
+        <p>Puntaje final: <span id="puntajeFinal">0</span></p>
+        <button onclick="location.reload()">REINICIAR</button>
+    </div>
+
+    <script>
+        const game = document.getElementById("game");
+        const jugador = document.getElementById("jugador");
+        const vidaTexto = document.getElementById("vida");
+        const puntosTexto = document.getElementById("puntos");
+        const menu = document.getElementById("menu");
+        const gameOver = document.getElementById("gameOver");
+        const puntajeFinal = document.getElementById("puntajeFinal");
+
+        let x = 300;
+        let y = 300;
+        let velocidad = 6;
+        let vida = 100;
+        let puntos = 0;
+        let jugando = false;
+
+        let teclas = {};
+        let enemigos = [];
+        let balas = [];
+
+        document.addEventListener("keydown", function(e) {
+            teclas[e.key.toLowerCase()] = true;
+
+            if (e.code === "Space" && jugando) {
+                disparar();
+            }
+        });
+
+        document.addEventListener("keyup", function(e) {
+            teclas[e.key.toLowerCase()] = false;
+        });
+
+        function iniciarJuego() {
+            menu.style.display = "none";
+            jugando = true;
+
+            crearEnemigos();
+
+            setInterval(moverEnemigos, 40);
+            setInterval(crearEnemigoExtra, 2500);
+
+            loopJuego();
+        }
+
+        function loopJuego() {
+            if (!jugando) return;
+
+            moverJugador();
+            moverBalas();
+            detectarColisiones();
+
+            requestAnimationFrame(loopJuego);
+        }
+
+        function moverJugador() {
+            if (teclas["w"] && y > 60) {
+                y -= velocidad;
+            }
+
+            if (teclas["s"] && y < window.innerHeight - 45) {
+                y += velocidad;
+            }
+
+            if (teclas["a"] && x > 0) {
+                x -= velocidad;
+            }
+
+            if (teclas["d"] && x < window.innerWidth - 45) {
+                x += velocidad;
+            }
+
+            jugador.style.left = x + "px";
+            jugador.style.top = y + "px";
+        }
+
+        function disparar() {
+            const bala = document.createElement("div");
+            bala.classList.add("bala");
+
+            bala.style.left = x + 12 + "px";
+            bala.style.top = y - 10 + "px";
+
+            game.appendChild(bala);
+
+            balas.push({
+                elemento: bala,
+                x: x + 12,
+                y: y - 10
+            });
+        }
+
+        function moverBalas() {
+            for (let i = balas.length - 1; i >= 0; i--) {
+                balas[i].y -= 10;
+                balas[i].elemento.style.top = balas[i].y + "px";
+
+                if (balas[i].y < 0) {
+                    balas[i].elemento.remove();
+                    balas.splice(i, 1);
+                }
+            }
+        }
+
+        function crearEnemigos() {
+            for (let i = 0; i < 6; i++) {
+                crearEnemigoExtra();
+            }
+        }
+
+        function crearEnemigoExtra() {
+            if (!jugando) return;
+
+            const enemigo = document.createElement("div");
+            enemigo.classList.add("enemigo");
+
+            let ex = Math.random() * (window.innerWidth - 50);
+            let ey = Math.random() * (window.innerHeight - 100) + 60;
+
+            enemigo.style.left = ex + "px";
+            enemigo.style.top = ey + "px";
+
+            game.appendChild(enemigo);
+
+            enemigos.push({
+                elemento: enemigo,
+                x: ex,
+                y: ey
+            });
+        }
+
+        function moverEnemigos() {
+            if (!jugando) return;
+
+            enemigos.forEach(enemigo => {
+                if (enemigo.x < x) enemigo.x += 2;
+                if (enemigo.x > x) enemigo.x -= 2;
+                if (enemigo.y < y) enemigo.y += 2;
+                if (enemigo.y > y) enemigo.y -= 2;
+
+                enemigo.elemento.style.left = enemigo.x + "px";
+                enemigo.elemento.style.top = enemigo.y + "px";
+            });
+        }
+
+        function detectarColisiones() {
+            for (let i = enemigos.length - 1; i >= 0; i--) {
+                let enemigo = enemigos[i];
+
+                let distanciaJugador = Math.hypot(enemigo.x - x, enemigo.y - y);
+
+                if (distanciaJugador < 35) {
+                    vida -= 1;
+                    vidaTexto.textContent = vida;
+
+                    if (vida <= 0) {
+                        terminarJuego();
+                    }
+                }
+
+                for (let j = balas.length - 1; j >= 0; j--) {
+                    let bala = balas[j];
+
+                    let distanciaBala = Math.hypot(enemigo.x - bala.x, enemigo.y - bala.y);
+
+                    if (distanciaBala < 30) {
+                        enemigo.elemento.remove();
+                        bala.elemento.remove();
+
+                        enemigos.splice(i, 1);
+                        balas.splice(j, 1);
+
+                        puntos += 10;
+                        puntosTexto.textContent = puntos;
+
+                        break;
+                    }
+                }
+            }
+        }
+
+        function terminarJuego() {
+            jugando = false;
+            puntajeFinal.textContent = puntos;
+            gameOver.style.display = "flex";
+        }
+    </script>
+
+</body>
+</html>
