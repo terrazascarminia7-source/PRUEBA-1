@@ -1,0 +1,339 @@
+Resumen de etiquetas HTML
+Este documento es un resumen visual de las etiquetas HTML más utilizadas, organizadas por categorías. Cada sección incluye una tabla de referencia y un ejemplo práctico dividido en dos columnas: a la izquierda se muestra el resultado renderizado y a la derecha el código HTML que lo genera. Está pensado como material de consulta rápida para quienes están aprendiendo HTML desde cero.
+
+Material elaborado para la materia "Aplicaciones de Diseño, turno noche 2026" del Instituto Técnico Boliviano Suizo (TBS) de la ciudad de Potosí, con fines educativos y para que los estudiantes puedan realizar las consultas necesarias cuando lo requieran.
+
+1. Estructura básica del documento
+Etiqueta	¿Para qué sirve?
+<html>	Contiene todo el documento HTML.
+<head>	Guarda información interna del documento.
+<title>	Define el título de la pestaña del navegador.
+<body>	Contiene el contenido visible de la página.
+<meta>	Define metadatos del documento.
+<link>	Conecta archivos externos como CSS.
+<style>	Permite escribir CSS dentro del HTML.
+<script>	Permite agregar JavaScript.
+Nota: todo este archivo es el ejemplo de estructura básica. Aquí está el esqueleto mínimo:
+
+Resultado: página en blanco con título "Mi página" en la pestaña.
+
+Código:
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi página</title>
+</head>
+<body>
+
+</body>
+</html>
+2. Etiquetas de texto
+Etiqueta	¿Para qué sirve?
+<h1> a <h6>	Títulos y subtítulos.
+<p>	Párrafos.
+<br>	Salto de línea.
+<hr>	Línea horizontal separadora.
+<strong>	Texto importante (negrita semántica).
+<em>	Texto enfatizado (cursiva semántica).
+<b>	Texto en negrita.
+<i>	Texto en cursiva.
+<u>	Texto subrayado.
+<span>	Contenedor en línea para texto.
+h1 - Título principal
+h2 - Subtítulo
+h3 - Sección
+Esto es un párrafo con varios estilos inline.
+Segunda línea con cursiva y subrayado.
+
+Texto dentro de un span con estilo inline.
+
+Código:
+
+<h1>h1 - Título principal</h1>
+<h2>h2 - Subtítulo</h2>
+<h3>h3 - Sección</h3>
+<p>Esto es un <strong>párrafo</strong>
+  con <em>varios</em> estilos
+  <b>inline</b>.<br>
+Segunda línea con <i>cursiva</i>
+  y <u>subrayado</u>.</p>
+<hr>
+<p><span style="color:red">Texto
+  dentro de un span</span></p>
+3. Enlaces e imágenes
+Etiqueta	¿Para qué sirve?
+<a>	Crear enlaces.
+<img>	Mostrar imágenes.
+<figure>	Agrupar imágenes o contenido multimedia.
+<figcaption>	Texto descriptivo para una imagen.
+Visita el sitio del Instituto Técnico Boliviano Suizo (TBS) (se abre en nueva pestaña).
+
+Logo TBS
+Imagen de ejemplo con <figcaption>.
+Código:
+
+<p>Visita <a href="https://tbs.edu.bo/"
+  target="_blank">TBS</a></p>
+
+<figure>
+  <img src="https://tbs.edu.bo/wp-content
+    /uploads/2022/04/Recurso-7.svg"
+    alt="Logo TBS">
+  <figcaption>Texto descriptivo</figcaption>
+</figure>
+4. Listas
+Etiqueta	¿Para qué sirve?
+<ul>	Lista desordenada.
+<ol>	Lista ordenada.
+<li>	Elemento de lista.
+<dl>	Lista descriptiva.
+<dt>	Término de descripción.
+<dd>	Descripción del término.
+Lista desordenada (ul)
+Manzana
+Banana
+Cereza
+Lista ordenada (ol)
+Primero
+Segundo
+Tercero
+Lista descriptiva (dl)
+HTML
+Lenguaje de marcado para la web.
+CSS
+Lenguaje de estilos visuales.
+Código:
+
+<ul>
+  <li>Manzana</li>
+  <li>Banana</li>
+  <li>Cereza</li>
+</ul>
+
+<ol>
+  <li>Primero</li>
+  <li>Segundo</li>
+  <li>Tercero</li>
+</ol>
+
+<dl>
+  <dt>HTML</dt>
+  <dd>Lenguaje de marcado</dd>
+  <dt>CSS</dt>
+  <dd>Lenguaje de estilos</dd>
+</dl>
+5. Tablas
+Etiqueta	¿Para qué sirve?
+<table>	Crear una tabla.
+<tr>	Fila de la tabla.
+<td>	Celda de datos.
+<th>	Celda de encabezado.
+<thead>	Encabezado de la tabla.
+<tbody>	Cuerpo de la tabla.
+<tfoot>	Pie de la tabla.
+Nombre	Edad	Ciudad
+Juan	20	Madrid
+Ana	25	Barcelona
+Total: 2 personas
+Código:
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Edad</th>
+      <th>Ciudad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Juan</td>
+      <td>20</td>
+      <td>Madrid</td>
+    </tr>
+    <tr>
+      <td>Ana</td>
+      <td>25</td>
+      <td>Barcelona</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="3">Total: 2 personas</td>
+    </tr>
+  </tfoot>
+</table>
+6. Formularios
+Etiqueta	¿Para qué sirve?
+<form>	Crear formularios.
+<input>	Campo de entrada.
+<label>	Texto descriptivo del campo.
+<button>	Botón.
+<textarea>	Área de texto grande.
+<select>	Lista desplegable.
+<option>	Opción dentro del select.
+<fieldset>	Agrupa elementos del formulario.
+<legend>	Título del grupo del formulario.
+Datos personales
+Nombre: 
+
+Mensaje:
+
+País: 
+Selecciona...
+
+Enviar
+
+Código:
+
+<form action="#" method="get">
+  <fieldset>
+    <legend>Datos personales</legend>
+
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre">
+
+    <label for="mensaje">Mensaje:</label>
+    <textarea id="mensaje" rows="3"></textarea>
+
+    <label for="pais">País:</label>
+    <select id="pais">
+      <option>Selecciona...</option>
+      <option value="mx">México</option>
+      <option value="es">España</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+  </fieldset>
+</form>
+7. Etiquetas semánticas HTML5
+Etiqueta	¿Para qué sirve?
+<header>	Encabezado de página o sección.
+<nav>	Menú de navegación.
+<section>	Sección del documento.
+<article>	Contenido independiente.
+<aside>	Contenido lateral o secundario.
+<main>	Contenido principal.
+<footer>	Pie de página.
+Este archivo completo usa <header>, <main> y <section> como ejemplo en vivo:
+
+Artículo de ejemplo
+Este es un <article> que podría ser una entrada de blog.
+
+<aside> — contenido complementario.
+
+<nav> — Inicio | Blog | Contacto
+
+Código:
+
+<header>
+  <h1>Mi sitio web</h1>
+</header>
+
+<nav>
+  <a href="#">Inicio</a>
+  <a href="#">Blog</a>
+</nav>
+
+<main>
+  <section>
+    <h2>Sección</h2>
+    <article>
+      <h3>Artículo</h3>
+      <p>Contenido...</p>
+    </article>
+    <aside>
+      <p>Nota lateral</p>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <p>Pie de página</p>
+</footer>
+8. Multimedia
+Etiqueta	¿Para qué sirve?
+<audio>	Reproducir audio.
+<video>	Reproducir video.
+<source>	Fuente de audio o video.
+<iframe>	Insertar otra página web.
+Reproductor de video (sin archivo real, se ve el control nativo):
+
+Reproductor de audio:
+
+iframe insertando un sitio externo:
+
+
+Código:
+
+<video controls width="100%">
+  <source src="video.mp4"
+    type="video/mp4">
+</video>
+
+<audio controls>
+  <source src="audio.mp3"
+    type="audio/mpeg">
+</audio>
+
+<iframe src="https://example.com"
+  width="100%" height="200">
+</iframe>
+9. Contenedores y organización
+Etiqueta	¿Para qué sirve?
+<div>	Contenedor genérico en bloque.
+<span>	Contenedor en línea.
+Este bloque completo es un <div> con fondo azul claro.
+
+Aquí hay un span en rojo negrita dentro de un párrafo.
+
+Código:
+
+<div style="background:#e3f2fd;
+  padding:16px">
+  <p>Texto dentro del div</p>
+  <p>Aquí hay un
+    <span style="color:red">
+      span en rojo
+    </span>
+  </p>
+</div>
+10. Etiquetas útiles modernas
+Etiqueta	¿Para qué sirve?
+<details>	Mostrar/ocultar contenido.
+<summary>	Título visible de <details>.
+<mark>	Resaltar texto.
+<progress>	Barra de progreso.
+<meter>	Indicador de medida.
+<canvas>	Área de dibujo con JavaScript.
+Haz clic para ver más información
+Texto con mark resaltado como si usaras marcatextos.
+
+Progreso: 
+
+Medida: 
+ (80% de capacidad)
+
+Código:
+
+<details>
+  <summary>Ver más</summary>
+  <p>Texto oculto</p>
+</details>
+
+<p>Texto con <mark>resaltado</mark></p>
+
+<progress value="70" max="100"></progress>
+
+<meter value="0.8" min="0" max="1"></meter>
+
+<canvas id="lienzo" width="200"
+  height="80"></canvas>
+<script>
+  var c = document.getElementById('lienzo');
+  var ctx = c.getContext('2d');
+  ctx.fillStyle = '#007bff';
+  ctx.fillRect(10, 10, 180, 60);
+</script>
